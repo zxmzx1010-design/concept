@@ -953,13 +953,19 @@ object StrokePainter {
 
     // ---------------- التصدير والمصغرات ----------------
 
-    /** يرسم المستند كاملاً إلى Bitmap. يرجع null إذا لم يكن هناك محتوى ظاهر. */
+    /**
+     * يرسم المستند كاملاً إلى Bitmap. يرجع null إذا لم يكن هناك محتوى ظاهر.
+     * - [onlyLayer]: عند تحديده يُرسم محتوى تلك الطبقة فقط (حتى لو كانت مخفية) على خلفية شفافة — لتصدير PSD متعدد الطبقات.
+     * - [includeHiddenBounds]: يحسب حدود الإطار من الطبقات المخفية أيضاً حتى تبقى كل الطبقات متطابقة الأبعاد.
+     */
     fun renderSketch(
         sketch: Sketch,
         scale: Float,
         transparent: Boolean,
         maxDimension: Int = 8192,
-        grid: Boolean = false
+        grid: Boolean = false,
+        onlyLayer: Int? = null,
+        includeHiddenBounds: Boolean = false
     ): Bitmap? {
         val artboard = sketch.artboard
         var minX = 0f
@@ -970,7 +976,9 @@ object StrokePainter {
             worldW = artboard.width.coerceAtLeast(1f)
             worldH = artboard.height.coerceAtLeast(1f)
         } else {
-            val cb = sketch.contentBounds(useArtboard = false, margin = EXPORT_MARGIN) ?: return null
+            val cb = sketch.contentBounds(
+                useArtboard = false, margin = EXPORT_MARGIN, visibleOnly = !includeHiddenBounds
+            ) ?: return null
             minX = cb[0]
             minY = cb[1]
             worldW = (cb[2] - cb[0]).coerceAtLeast(1f)
@@ -1010,7 +1018,11 @@ object StrokePainter {
                 minX, minY, minX + worldW, minY + worldH, 64f, 1f
             )
         }
-        renderSketchContent(canvas, sketch)
+        if (onlyLayer != null) {
+            if (onlyLayer in 0 until sketch.layerCount) renderLayerContent(canvas, sketch.layer(onlyLayer))
+        } else {
+            renderSketchContent(canvas, sketch)
+        }
         canvas.restore()
         return bmp
     }

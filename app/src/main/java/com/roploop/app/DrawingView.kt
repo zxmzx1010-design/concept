@@ -1,6 +1,7 @@
 package com.roploop.app
 
 import android.content.Context
+import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.DashPathEffect
@@ -66,6 +67,9 @@ class DrawingView @JvmOverloads constructor(
     var zoomLocked: Boolean = false
     var lassoMode: Boolean = false
 
+    /** وضع سحب اللون من اللوحة: اللمسة التالية تسحب لون البكسل بدل الرسم. */
+    var eyedropperActive: Boolean = false
+
     // ---------------- نداءات ----------------
     var onHistoryChanged: (() -> Unit)? = null
     var onSelectionChanged: (() -> Unit)? = null
@@ -73,6 +77,9 @@ class DrawingView @JvmOverloads constructor(
     var onTextEdit: ((TextItem) -> Unit)? = null
     var onCameraChanged: ((Float, Float) -> Unit)? = null
     var onLayerLocked: (() -> Unit)? = null
+    var onColorPicked: ((Int) -> Unit)? = null
+
+    private var pickingTouch = false
 
     private var liveStroke: Stroke? = null
     private var drawingPointerId = -1
@@ -371,9 +378,21 @@ class DrawingView @JvmOverloads constructor(
     // ---------------- اللمس ----------------
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
+        // لمسة سحب اللون: تُستهلك كاملةً (ضغط/سحب/رفع) دون رسم
+        if (pickingTouch) {
+            if (event.actionMasked == MotionEvent.ACTION_UP || event.actionMasked == MotionEvent.ACTION_CANCEL) {
+                pickingTouch = false
+            }
+            return true
+        }
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
                 parent?.requestDisallowInterceptTouchEvent(true)
+                if (eyedropperActive) {
+                    pickingTouch = true
+                    pickColorAt(event.getX(0), event.getY(0))
+                    return true
+                }
                 gestureMode = false
                 drawingPointerId = event.getPointerId(0)
                 handleDown(event, 0)
@@ -422,6 +441,29 @@ class DrawingView @JvmOverloads constructor(
             }
         }
         return true
+    }
+
+    /** يرسم اللوحة الحالية في صورة مؤقتة ويسحب لون البكسل عند نقطة اللمس (منتقي الألوان). */
+    private fun pickColorAt(sx: Float, sy: Float) {
+        val w = width
+        val h = height
+        if (w <= 0 || h <= 0) return
+        val bmp = try {
+            Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        } catch (t: Throwable) {
+            return
+        }
+        try {
+            draw(Canvas(bmp))
+            val px = sx.toInt().coerceIn(0, w - 1)
+            val py = sy.toInt().coerceIn(0, h - 1)
+            val pixel = bmp.getPixel(px, py)
+            val picked = Color.rgb(Color.red(pixel), Color.green(pixel), Color.blue(pixel))
+            eyedropperActive = false
+            onColorPicked?.invoke(picked)
+        } finally {
+            bmp.recycle()
+        }
     }
 
     private class Hit(val stroke: Stroke?, val text: TextItem?, val image: ImageItem?)

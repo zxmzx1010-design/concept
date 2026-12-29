@@ -7,8 +7,10 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Canvas
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.graphics.pdf.PdfRenderer
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -93,6 +95,7 @@ class MainActivity : Activity() {
     private lateinit var btnSelPaste: Button
     private lateinit var btnSelEdit: Button
     private lateinit var btnSelLasso: Button
+    private lateinit var btnEyedropper: Button
 
     private val toolButtons = LinkedHashMap<StrokeTool, ImageButton>()
     private val symButtons = LinkedHashMap<Symmetry.Mode, Button>()
@@ -212,6 +215,7 @@ class MainActivity : Activity() {
         btnSelPaste = findViewById(R.id.btnSelPaste)
         btnSelEdit = findViewById(R.id.btnSelEdit)
         btnSelLasso = findViewById(R.id.btnSelLasso)
+        btnEyedropper = findViewById(R.id.btnEyedropper)
     }
 
     // ---------------- الربط والإقلاع ----------------
@@ -221,6 +225,11 @@ class MainActivity : Activity() {
         btnRedo.setOnClickListener { canvasView.redo() }
         colorChip.setOnClickListener { toggleColorPanel() }
         txtZoom.setOnClickListener { showViewDialog() }
+        canvasView.onColorPicked = { picked ->
+            applyColor(picked)
+            toast(getString(R.string.color_picked) + ": " + ColorMath.toHex(picked))
+        }
+        btnEyedropper.setOnClickListener { startEyedropper() }
         findViewById<ImageButton>(R.id.btnBack).setOnClickListener {
             saveCurrentBook()
             finish()
@@ -500,6 +509,7 @@ class MainActivity : Activity() {
     private fun selectTool(tool: StrokeTool) {
         currentTool = tool
         canvasView.tool = tool
+        canvasView.eyedropperActive = false
         updateToolVisuals()
 
         val drawing = tool == StrokeTool.PEN || tool == StrokeTool.HIGHLIGHTER
@@ -640,6 +650,7 @@ class MainActivity : Activity() {
             colorPanelOpen = false
             hidePanel(colorPanel)
         } else {
+            canvasView.eyedropperActive = false
             colorPanelOpen = true
             showPanel(colorPanel)
         }
@@ -662,6 +673,16 @@ class MainActivity : Activity() {
     }
 
     // ---------------- الألوان ----------------
+
+    /** يفعّل منتقي اللون من اللوحة: اللمسة التالية على اللوحة تسحب لون البكسل. */
+    private fun startEyedropper() {
+        if (colorPanelOpen) {
+            colorPanelOpen = false
+            hidePanel(colorPanel)
+        }
+        canvasView.eyedropperActive = true
+        toast(getString(R.string.eyedropper_hint))
+    }
 
     private fun buildWheelPresets() {
         val size = resources.getDimension(R.dimen.swatch_size).toInt()
@@ -1362,7 +1383,8 @@ class MainActivity : Activity() {
     private fun pickImage() {
         val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
             addCategory(Intent.CATEGORY_OPENABLE)
-            type = "image/*"
+            type = "*/*"
+            putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("image/*", "application/pdf"))
         }
         startActivityForResult(intent, REQ_IMPORT_IMAGE)
     }
@@ -1370,31 +1392,8 @@ class MainActivity : Activity() {
     private fun importImage(uri: Uri) {
         var bmp: Bitmap? = null
         try {
-            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
-            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) throw IllegalArgumentException("not image")
-            var sample = 1
-            val maxSide = max(bounds.outWidth, bounds.outHeight)
-            while (maxSide / (sample * 2) >= 1600) sample *= 2
-            val opts = BitmapFactory.Options().apply {
-                inSampleSize = sample
-                inPreferredConfig = Bitmap.Config.ARGB_8888
-            }
-            val decoded = contentResolver.openInputStream(uri)?.use {
-                BitmapFactory.decodeStream(it, null, opts)
-            } ?: throw IllegalArgumentException("decode failed")
-            bmp = if (max(decoded.width, decoded.height) > 1600) {
-                val k = 1600f / max(decoded.width, decoded.height)
-                val scaled = Bitmap.createScaledBitmap(
-                    decoded,
-                    (decoded.width * k).roundToInt().coerceAtLeast(1),
-                    (decoded.height * k).roundToInt().coerceAtLeast(1),
-                    true
-                )
-                if (scaled !== decoded) decoded.recycle()
-                scaled
-            } else decoded
-            val image = bmp!!
+            val image = decodeImportedBitmap(uri)
+            bmp = image
             val jpeg = StrokePainter.encodeJpeg(image, 86)
             val data = Base64Codec.encode(jpeg)
             val camera = canvasView.camera
@@ -1424,6 +1423,67 @@ class MainActivity : Activity() {
                 bmp?.recycle()
             } catch (_: Throwable) {
             }
+        }
+    }
+
+    /** يفكّ الملف المختار: صورة نقطية (بأقصى 1600 بكسل) أو الصفحة الأولى من PDF عبر PdfRenderer. */
+    private fun decodeImportedBitmap(uri: Uri): Bitmap {
+        val mime = try { contentResolver.getType(uri) } catch (e: Exception) { null }
+        val name = uri.lastPathSegment ?: ""
+        if (mime == "application/pdf" || name.endsWith(".pdf", ignoreCase = true)) {
+            return renderPdfFirstPage(uri) ?: throw IllegalArgumentException("empty pdf")
+        }
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) throw IllegalArgumentException("not image")
+        var sample = 1
+        val maxSide = max(bounds.outWidth, bounds.outHeight)
+        while (maxSide / (sample * 2) >= 1600) sample *= 2
+        val opts = BitmapFactory.Options().apply {
+            inSampleSize = sample
+            inPreferredConfig = Bitmap.Config.ARGB_8888
+        }
+        val decoded = contentResolver.openInputStream(uri)?.use {
+            BitmapFactory.decodeStream(it, null, opts)
+        } ?: throw IllegalArgumentException("decode failed")
+        return if (max(decoded.width, decoded.height) > 1600) {
+            val k = 1600f / max(decoded.width, decoded.height)
+            val scaled = Bitmap.createScaledBitmap(
+                decoded,
+                (decoded.width * k).roundToInt().coerceAtLeast(1),
+                (decoded.height * k).roundToInt().coerceAtLeast(1),
+                true
+            )
+            if (scaled !== decoded) decoded.recycle()
+            scaled
+        } else decoded
+    }
+
+    /** يرسم الصفحة الأولى من ملف PDF (المستند المختار عبر SAF) إلى صورة نقطية بخلفية بيضاء. */
+    private fun renderPdfFirstPage(uri: Uri): Bitmap? {
+        val pfd = contentResolver.openFileDescriptor(uri, "r") ?: return null
+        var renderer: PdfRenderer? = null
+        try {
+            val r = PdfRenderer(pfd)
+            renderer = r
+            if (r.pageCount <= 0) return null
+            val page = r.openPage(0)
+            try {
+                // نعرض المتجهات بدقة 1600 بكسل للضلع الأكبر (تكبير الصفحات الصغيرة وتصغير الكبيرة)
+                val k = min(1600f / max(page.width, page.height).coerceAtLeast(1), 8f)
+                val w = (page.width * k).roundToInt().coerceIn(1, 1600)
+                val h = (page.height * k).roundToInt().coerceIn(1, 1600)
+                val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+                val canvas = Canvas(bmp)
+                canvas.drawColor(android.graphics.Color.WHITE)
+                page.render(bmp, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                return bmp
+            } finally {
+                page.close()
+            }
+        } finally {
+            try { renderer?.close() } catch (_: Throwable) {}
+            try { pfd.close() } catch (_: Throwable) {}
         }
     }
 

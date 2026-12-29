@@ -486,6 +486,12 @@ class SketchExtensionsTest {
         sketch.setLayerVisible(0, false)
         assertNull(sketch.contentBounds())
         assertFalse(sketch.hasVisibleContent())
+        // لكن visibleOnly=false يشمل الطبقات المخفية (لأجل تصدير PSD متعدد الطبقات)
+        val all = sketch.contentBounds(visibleOnly = false)!!
+        assertTrue(all[0] <= 10f)
+        assertTrue(all[1] <= 10f)
+        assertTrue(all[2] >= 380f)
+        assertTrue(all[3] >= 360f)
     }
 
     @Test

@@ -162,13 +162,13 @@
     <string name="svg_export">SVG متجهي — بلا فقدان جودة</string>
     <string name="export_svg_transparent">SVG شفاف (بلا خلفية)</string>
     <string name="export_dxf">DXF — رسم هندسي (CAD)</string>
-    <string name="export_psd">PSD — Photoshop (صورة مسطحة)</string>
+    <string name="export_psd">PSD — Photoshop (طبقات بأسمائها)</string>
     <string name="exporting">جارٍ التصدير…</string>
     <string name="exported_file">حُفظ في التنزيلات/Roploop: %1$s</string>
     <string name="exported_pdf_raster">يحتوي المستند صوراً مضمّنة فحُفظ PDF نقطي كامل الدقة: %1$s</string>
     <string name="export_busy">هناك تصدير قيد التنفيذ</string>
     <string name="storage_permission_needed">يلزم إذن التخزين للحفظ في التنزيلات</string>
-    <string name="import_image">استيراد صورة</string>
+    <string name="import_image">استيراد صورة أو PDF</string>
     <string name="image_imported">أُضيفت الصورة إلى اللوحة</string>
     <string name="image_import_failed">تعذر استيراد الصورة</string>
     <string name="prev_crash">آخر خطأ مسجل: %1$s</string>
@@ -244,10 +244,15 @@
     <string name="menu_canvas">اللوحة والورق</string>
     <string name="menu_reset_rotation">إعادة تدوير العرض</string>
     <string name="menu_export">تصدير العمل</string>
-    <string name="menu_import_image">استيراد صورة</string>
+    <string name="menu_import_image">استيراد صورة أو PDF</string>
     <string name="menu_import_book">استيراد ملف كتاب</string>
     <string name="menu_export_book">تصدير ملف الكتاب</string>
     <string name="menu_settings">الإعدادات</string>
     <string name="menu_about">حول التطبيق</string>
     <string name="about">Roploop %1$s — لوحة لانهائية بلا حدود بفرش مستوحاة من Concepts، مبنية بالكامل بـ Kotlin ومن دون أي مكتبات خارجية.</string>
+
+    <!-- سحب اللون من اللوحة -->
+    <string name="eyedropper">سحب لون من اللوحة</string>
+    <string name="eyedropper_hint">المس أي نقطة في اللوحة لسحب لونها</string>
+    <string name="color_picked">اللون المسحوب</string>
 </resources>

@@ -728,8 +728,11 @@ class Sketch(private val maxHistory: Int = 1000) {
 
     // ---------------- حدود وفحص المحتوى ----------------
 
-    /** حدود المحتوى الظاهر (خطوط + نصوص + صور)، أو حدود إطار العمل إن طُلب وكان مضبوطاً. */
-    fun contentBounds(useArtboard: Boolean = false, margin: Float = 0f): FloatArray? {
+    /**
+     * حدود المحتوى (خطوط + نصوص + صور)، أو حدود إطار العمل إن طُلب وكان مضبوطاً.
+     * [visibleOnly] = false يشمل الطبقات المخفية أيضاً (مفيد لتصدير PSD متعدد الطبقات).
+     */
+    fun contentBounds(useArtboard: Boolean = false, margin: Float = 0f, visibleOnly: Boolean = true): FloatArray? {
         if (useArtboard) {
             artboard?.let {
                 return floatArrayOf(-margin, -margin, it.width + margin, it.height + margin)
@@ -747,7 +750,7 @@ class Sketch(private val maxHistory: Int = 1000) {
             if (b[3] > maxY) maxY = b[3]
         }
         for (l in layers) {
-            if (!l.visible) continue
+            if (visibleOnly && !l.visible) continue
             for (s in l.strokes) include(s.bounds())
             for (t in l.texts) include(t.bounds())
             for (img in l.images) include(img.bounds())

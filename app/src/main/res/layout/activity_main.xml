@@ -530,6 +530,18 @@
                     android:text="#000000"
                     android:textColor="@color/panel_subtext"
                     android:textSize="14sp" />
+
+                <Button
+                    android:id="@+id/btnEyedropper"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="6dp"
+                    android:text="@string/eyedropper"
+                    android:textAllCaps="false"
+                    android:textSize="12sp" />
             </LinearLayout>
 
             <!-- رصيف الأدوات السفلي -->

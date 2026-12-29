@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import com.roploop.app.core.DxfExporter
+import com.roploop.app.core.PaperStyle
 import com.roploop.app.core.PdfExporter
 import com.roploop.app.core.PsdWriter
 import com.roploop.app.core.Sketch
@@ -136,14 +137,39 @@ object Exports {
         }
     }
 
+    /**
+     * PSD متعدد الطبقات: الصورة المسطحة (RGB) + طبقة خلفية بلون الورق (إلا للورق الشفاف)
+     * + طبقة لكل طبقة رسم باسمها وظهورها. تُحسب الحدود من جميع الطبقات (حتى المخفية)
+     * حتى تتطابق أبعاد الطبقات مع بعضها ومع الصورة المسطحة.
+     */
     private fun psd(sketch: Sketch): ByteArray? {
-        val bmp = StrokePainter.renderSketch(sketch, 1f, false, 2048) ?: return null
-        return try {
+        val bmp = StrokePainter.renderSketch(sketch, 1f, false, 2048, includeHiddenBounds = true) ?: return null
+        try {
             val w = bmp.width
             val h = bmp.height
-            val pixels = IntArray(w * h)
-            bmp.getPixels(pixels, 0, w, 0, 0, w, h)
-            PsdWriter.writeArgb(pixels, w, h)
+            val composite = IntArray(w * h)
+            bmp.getPixels(composite, 0, w, 0, 0, w, h)
+            val layers = ArrayList<PsdWriter.Layer>()
+            if (sketch.paper != PaperStyle.TRANSPARENT) {
+                val bg = sketch.paper.color(sketch.paperColor) or 0xFF000000.toInt()
+                layers.add(PsdWriter.Layer("Background", IntArray(w * h) { bg }, true))
+            }
+            for (i in 0 until sketch.layerCount) {
+                val l = sketch.layer(i)
+                if (l.isEmpty) continue
+                val lb = StrokePainter.renderSketch(
+                    sketch, 1f, true, 2048, onlyLayer = i, includeHiddenBounds = true
+                ) ?: continue
+                try {
+                    if (lb.width != w || lb.height != h) continue
+                    val pixels = IntArray(w * h)
+                    lb.getPixels(pixels, 0, w, 0, 0, w, h)
+                    layers.add(PsdWriter.Layer(l.name, pixels, l.visible))
+                } finally {
+                    lb.recycle()
+                }
+            }
+            return PsdWriter.writeLayers(w, h, composite, layers)
         } finally {
             bmp.recycle()
         }
