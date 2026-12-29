@@ -1,0 +1,803 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- ================= المحتوى ================= -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fitsSystemWindows="true">
+
+        <com.roploop.app.DrawingView
+            android:id="@+id/canvas"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- الشريط العلوي -->
+        <LinearLayout
+            android:id="@+id/topBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:background="@color/bar_bg"
+            android:elevation="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="4dp">
+
+            <ImageButton
+                android:id="@+id/btnBack"
+                android:layout_width="@dimen/bar_button"
+                android:layout_height="@dimen/bar_button"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/menu_back_to_gallery"
+                android:padding="@dimen/bar_icon_padding"
+                android:src="@drawable/ic_back"
+                android:tint="@color/icon_tint" />
+
+            <ImageButton
+                android:id="@+id/btnUndo"
+                android:layout_width="@dimen/bar_button"
+                android:layout_height="@dimen/bar_button"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/undo"
+                android:padding="@dimen/bar_icon_padding"
+                android:src="@drawable/ic_undo"
+                android:tint="@color/icon_tint" />
+
+            <ImageButton
+                android:id="@+id/btnRedo"
+                android:layout_width="@dimen/bar_button"
+                android:layout_height="@dimen/bar_button"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/redo"
+                android:padding="@dimen/bar_icon_padding"
+                android:src="@drawable/ic_redo"
+                android:tint="@color/icon_tint" />
+
+            <TextView
+                android:id="@+id/txtTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
+                android:singleLine="true"
+                android:text="@string/app_name"
+                android:textColor="@color/panel_text"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/btnLayers"
+                android:layout_width="@dimen/bar_button"
+                android:layout_height="@dimen/bar_button"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/menu_layers"
+                android:padding="@dimen/bar_icon_padding"
+                android:src="@drawable/ic_layers"
+                android:tint="@color/icon_tint" />
+
+            <ImageButton
+                android:id="@+id/btnExport"
+                android:layout_width="@dimen/bar_button"
+                android:layout_height="@dimen/bar_button"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/menu_export"
+                android:padding="@dimen/bar_icon_padding"
+                android:src="@drawable/ic_export"
+                android:tint="@color/icon_tint" />
+
+            <ImageButton
+                android:id="@+id/btnMenu"
+                android:layout_width="@dimen/bar_button"
+                android:layout_height="@dimen/bar_button"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/menu_open"
+                android:padding="@dimen/bar_icon_padding"
+                android:src="@drawable/ic_menu"
+                android:tint="@color/icon_tint" />
+        </LinearLayout>
+
+        <!-- المنطقة السفلية: لوحة الخيارات + لوحة الألوان + الرصيف -->
+        <LinearLayout
+            android:id="@+id/bottomArea"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:orientation="vertical">
+
+            <!-- لوحة الخيارات -->
+            <LinearLayout
+                android:id="@+id/optionsPanel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/bar_bg"
+                android:elevation="6dp"
+                android:orientation="vertical"
+                android:padding="8dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:id="@+id/sizeRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/PanelLabel"
+                        android:text="@string/size" />
+
+                    <SeekBar
+                        android:id="@+id/sizeBar"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:max="80"
+                        android:progress="8" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/opacityRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/PanelLabel"
+                        android:text="@string/opacity" />
+
+                    <SeekBar
+                        android:id="@+id/opacityBar"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:max="100"
+                        android:progress="100" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/smoothingRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/PanelLabel"
+                        android:text="@string/smoothing" />
+
+                    <SeekBar
+                        android:id="@+id/smoothingBar"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:max="3"
+                        android:progress="1" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/symmetryRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/PanelLabel"
+                        android:text="@string/symmetry" />
+
+                    <Button
+                        android:id="@+id/symNone"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:padding="4dp"
+                        android:text="@string/sym_none"
+                        android:textAllCaps="false"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/symVertical"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:padding="4dp"
+                        android:text="@string/sym_vertical"
+                        android:textAllCaps="false"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/symHorizontal"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:padding="4dp"
+                        android:text="@string/sym_horizontal"
+                        android:textAllCaps="false"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/symBoth"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:padding="4dp"
+                        android:text="@string/sym_both"
+                        android:textAllCaps="false"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:id="@+id/shapeRow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/PanelLabel"
+                            android:minWidth="0dp"
+                            android:text="@string/shape_guide" />
+
+                        <Button
+                            android:id="@+id/shapeFree"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="4dp"
+                            android:text="@string/shape_freehand"
+                            android:textAllCaps="false"
+                            android:textSize="11sp" />
+
+                        <Button
+                            android:id="@+id/shapeLine"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="4dp"
+                            android:text="@string/shape_line"
+                            android:textAllCaps="false"
+                            android:textSize="11sp" />
+
+                        <Button
+                            android:id="@+id/shapeRect"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="4dp"
+                            android:text="@string/shape_rect"
+                            android:textAllCaps="false"
+                            android:textSize="11sp" />
+
+                        <Button
+                            android:id="@+id/shapeEllipse"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="4dp"
+                            android:text="@string/shape_ellipse"
+                            android:textAllCaps="false"
+                            android:textSize="11sp" />
+
+                        <Button
+                            android:id="@+id/shapeArc"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="4dp"
+                            android:text="@string/shape_arc"
+                            android:textAllCaps="false"
+                            android:textSize="11sp" />
+
+                        <Button
+                            android:id="@+id/shapeAngle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="4dp"
+                            android:text="@string/shape_angle"
+                            android:textAllCaps="false"
+                            android:textSize="11sp" />
+
+                        <CheckBox
+                            android:id="@+id/chkAuto"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:paddingStart="6dp"
+                            android:paddingEnd="4dp"
+                            android:text="@string/shape_auto"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </HorizontalScrollView>
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:id="@+id/selectRow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btnSelLasso"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="6dp"
+                            android:text="@string/sel_lasso"
+                            android:textAllCaps="false"
+                            android:textSize="12sp" />
+
+                        <Button
+                            android:id="@+id/btnSelDuplicate"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="6dp"
+                            android:text="@string/sel_duplicate"
+                            android:textAllCaps="false"
+                            android:textSize="12sp" />
+
+                        <Button
+                            android:id="@+id/btnSelCopy"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="6dp"
+                            android:text="@string/sel_copy"
+                            android:textAllCaps="false"
+                            android:textSize="12sp" />
+
+                        <Button
+                            android:id="@+id/btnSelCut"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="6dp"
+                            android:text="@string/sel_cut"
+                            android:textAllCaps="false"
+                            android:textSize="12sp" />
+
+                        <Button
+                            android:id="@+id/btnSelPaste"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="6dp"
+                            android:text="@string/sel_paste"
+                            android:textAllCaps="false"
+                            android:textSize="12sp" />
+
+                        <Button
+                            android:id="@+id/btnSelFlipH"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="6dp"
+                            android:text="@string/sel_flip_h"
+                            android:textAllCaps="false"
+                            android:textSize="12sp" />
+
+                        <Button
+                            android:id="@+id/btnSelFlipV"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="6dp"
+                            android:text="@string/sel_flip_v"
+                            android:textAllCaps="false"
+                            android:textSize="12sp" />
+
+                        <Button
+                            android:id="@+id/btnSelAll"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="6dp"
+                            android:text="@string/sel_all"
+                            android:textAllCaps="false"
+                            android:textSize="12sp" />
+
+                        <Button
+                            android:id="@+id/btnSelNone"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="6dp"
+                            android:text="@string/sel_none"
+                            android:textAllCaps="false"
+                            android:textSize="12sp" />
+
+                        <Button
+                            android:id="@+id/btnSelEdit"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="6dp"
+                            android:text="@string/sel_edit"
+                            android:textAllCaps="false"
+                            android:textSize="12sp" />
+
+                        <Button
+                            android:id="@+id/btnSelDelete"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="6dp"
+                            android:text="@string/sel_delete"
+                            android:textAllCaps="false"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </HorizontalScrollView>
+            </LinearLayout>
+
+            <!-- لوحة الألوان -->
+            <LinearLayout
+                android:id="@+id/colorPanel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/bar_bg"
+                android:elevation="12dp"
+                android:orientation="vertical"
+                android:padding="12dp"
+                android:visibility="gone">
+
+                <com.roploop.app.ColorWheelView
+                    android:id="@+id/colorWheel"
+                    android:layout_width="@dimen/wheel_size"
+                    android:layout_height="@dimen/wheel_size"
+                    android:layout_gravity="center_horizontal" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/PanelLabel"
+                        android:text="@string/brightness" />
+
+                    <SeekBar
+                        android:id="@+id/brightnessBar"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:max="100"
+                        android:progress="100" />
+                </LinearLayout>
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:id="@+id/wheelPresetsRow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp" />
+                </HorizontalScrollView>
+
+                <TextView
+                    android:id="@+id/hexLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:paddingTop="4dp"
+                    android:text="#000000"
+                    android:textColor="@color/panel_subtext"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- رصيف الأدوات السفلي -->
+            <HorizontalScrollView
+                android:id="@+id/dockScroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/bar_bg"
+                android:elevation="8dp"
+                android:fillViewport="true"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/dockInner"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/bar_padding">
+
+                    <LinearLayout
+                        android:id="@+id/btnToolChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/bar_button"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:contentDescription="@string/tool_chip"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:minWidth="58dp"
+                        android:orientation="vertical"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp">
+
+                        <ImageView
+                            android:id="@+id/imgToolChip"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:contentDescription="@string/tool_chip"
+                            android:src="@drawable/ic_pen"
+                            android:tint="@color/icon_tint" />
+
+                        <TextView
+                            android:id="@+id/txtToolChip"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxWidth="78dp"
+                            android:singleLine="true"
+                            android:text="@string/tool_pen"
+                            android:textColor="@color/icon_tint"
+                            android:textSize="10sp" />
+                    </LinearLayout>
+
+                    <ImageButton
+                        android:id="@+id/btnHighlighter"
+                        android:layout_width="@dimen/bar_button"
+                        android:layout_height="@dimen/bar_button"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/tool_highlighter"
+                        android:padding="@dimen/bar_icon_padding"
+                        android:src="@drawable/ic_highlighter"
+                        android:tint="@color/icon_tint" />
+
+                    <ImageButton
+                        android:id="@+id/btnEraser"
+                        android:layout_width="@dimen/bar_button"
+                        android:layout_height="@dimen/bar_button"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/tool_eraser"
+                        android:padding="@dimen/bar_icon_padding"
+                        android:src="@drawable/ic_eraser"
+                        android:tint="@color/icon_tint" />
+
+                    <ImageButton
+                        android:id="@+id/btnText"
+                        android:layout_width="@dimen/bar_button"
+                        android:layout_height="@dimen/bar_button"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/tool_text"
+                        android:padding="@dimen/bar_icon_padding"
+                        android:src="@drawable/ic_text"
+                        android:tint="@color/icon_tint" />
+
+                    <ImageButton
+                        android:id="@+id/btnSelectTool"
+                        android:layout_width="@dimen/bar_button"
+                        android:layout_height="@dimen/bar_button"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/tool_select"
+                        android:padding="@dimen/bar_icon_padding"
+                        android:src="@drawable/ic_select"
+                        android:tint="@color/icon_tint" />
+
+                    <View
+                        android:id="@+id/colorChip"
+                        android:layout_width="@dimen/chip_size"
+                        android:layout_height="@dimen/chip_size"
+                        android:layout_marginStart="6dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@color/accent"
+                        android:clickable="true"
+                        android:contentDescription="@string/color_chip"
+                        android:focusable="true" />
+
+                    <TextView
+                        android:id="@+id/txtZoom"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:contentDescription="@string/view_title"
+                        android:focusable="true"
+                        android:padding="8dp"
+                        android:text="100%"
+                        android:textColor="@color/icon_tint"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </HorizontalScrollView>
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- ستارة تعتيم خلف الدرج -->
+    <View
+        android:id="@+id/drawerScrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#80000000"
+        android:visibility="gone" />
+
+    <!-- ================= الدرج الجانبي ================= -->
+    <LinearLayout
+        android:id="@+id/drawerPanel"
+        android:layout_width="@dimen/drawer_width"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        android:background="@color/drawer_bg"
+        android:elevation="16dp"
+        android:fitsSystemWindows="true"
+        android:orientation="vertical"
+        android:paddingTop="8dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/app_name"
+                android:textColor="@color/panel_text"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtDrawerSub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="@color/panel_subtext"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/bar_separator" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/drawerBooks"
+                    style="@style/DrawerItem"
+                    android:text="@string/menu_back_to_gallery" />
+
+                <TextView
+                    android:id="@+id/drawerLayers"
+                    style="@style/DrawerItem"
+                    android:text="@string/menu_layers" />
+
+                <TextView
+                    android:id="@+id/drawerCanvas"
+                    style="@style/DrawerItem"
+                    android:text="@string/menu_canvas" />
+
+                <TextView
+                    android:id="@+id/drawerBrushes"
+                    style="@style/DrawerItem"
+                    android:text="@string/menu_brushes" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="4dp"
+                    android:background="@color/bar_separator" />
+
+                <TextView
+                    android:id="@+id/drawerFit"
+                    style="@style/DrawerItem"
+                    android:text="@string/menu_fit" />
+
+                <TextView
+                    android:id="@+id/drawerRotateReset"
+                    style="@style/DrawerItem"
+                    android:text="@string/menu_reset_rotation" />
+
+                <TextView
+                    android:id="@+id/drawerClear"
+                    style="@style/DrawerItem"
+                    android:text="@string/menu_clear" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="4dp"
+                    android:background="@color/bar_separator" />
+
+                <TextView
+                    android:id="@+id/drawerExport"
+                    style="@style/DrawerItem"
+                    android:text="@string/menu_export" />
+
+                <TextView
+                    android:id="@+id/drawerImportImage"
+                    style="@style/DrawerItem"
+                    android:text="@string/menu_import_image" />
+
+                <TextView
+                    android:id="@+id/drawerImportFile"
+                    style="@style/DrawerItem"
+                    android:text="@string/menu_import_book" />
+
+                <TextView
+                    android:id="@+id/drawerExportFile"
+                    style="@style/DrawerItem"
+                    android:text="@string/menu_export_book" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="4dp"
+                    android:background="@color/bar_separator" />
+
+                <TextView
+                    android:id="@+id/drawerSettings"
+                    style="@style/DrawerItem"
+                    android:text="@string/menu_settings" />
+
+                <TextView
+                    android:id="@+id/drawerAbout"
+                    style="@style/DrawerItem"
+                    android:text="@string/menu_about" />
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+
+</FrameLayout>

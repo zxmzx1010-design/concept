@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bar_bg">#1E1E1E</color>
+    <color name="bar_separator">#424242</color>
+    <color name="icon_tint">#E0E0E0</color>
+    <color name="panel_text">#EEEEEE</color>
+    <color name="panel_subtext">#9E9E9E</color>
+    <color name="drawer_bg">#121212</color>
+    <color name="selected_tool_bg">#331E88E5</color>
+    <color name="status_bar">#121212</color>
+</resources>

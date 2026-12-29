@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- الهاتف: أحجام قياسية -->
+    <dimen name="bar_button">44dp</dimen>
+    <dimen name="bar_icon_padding">9dp</dimen>
+    <dimen name="bar_padding">4dp</dimen>
+    <dimen name="zoom_button">40dp</dimen>
+    <dimen name="zoom_icon_padding">7dp</dimen>
+    <dimen name="swatch_size">38dp</dimen>
+    <dimen name="width_button">44dp</dimen>
+    <dimen name="width_dot_base">7dp</dimen>
+    <dimen name="width_dot_step">6dp</dimen>
+    <dimen name="chip_size">36dp</dimen>
+    <dimen name="drawer_width">280dp</dimen>
+    <dimen name="wheel_size">240dp</dimen>
+</resources>

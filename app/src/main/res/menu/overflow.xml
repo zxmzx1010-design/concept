@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/menu_books"
+        android:title="@string/menu_books" />
+    <item
+        android:id="@+id/menu_layers"
+        android:title="@string/menu_layers" />
+    <item
+        android:id="@+id/menu_background"
+        android:title="@string/menu_background" />
+    <item
+        android:id="@+id/menu_fit"
+        android:title="@string/menu_fit" />
+    <item
+        android:id="@+id/menu_clear"
+        android:title="@string/clear" />
+    <item
+        android:id="@+id/menu_export_file"
+        android:title="@string/menu_export_file" />
+    <item
+        android:id="@+id/menu_import_file"
+        android:title="@string/menu_import_file" />
+</menu>

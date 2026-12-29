@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- تابلت 7 بوصات فأكثر: أهداف لمس أكبر -->
+    <dimen name="bar_button">56dp</dimen>
+    <dimen name="bar_icon_padding">13dp</dimen>
+    <dimen name="bar_padding">8dp</dimen>
+    <dimen name="zoom_button">52dp</dimen>
+    <dimen name="zoom_icon_padding">11dp</dimen>
+    <dimen name="swatch_size">50dp</dimen>
+    <dimen name="width_button">56dp</dimen>
+    <dimen name="width_dot_base">9dp</dimen>
+    <dimen name="width_dot_step">8dp</dimen>
+    <dimen name="chip_size">46dp</dimen>
+    <dimen name="drawer_width">320dp</dimen>
+    <dimen name="wheel_size">300dp</dimen>
+</resources>

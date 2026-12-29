@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Roploop</string>
+    <string name="tool_pen">قلم</string>
+    <string name="tool_highlighter">قلم تحديد</string>
+    <string name="tool_eraser">ممحاة</string>
+    <string name="tool_text">نص</string>
+    <string name="tool_select">تحديد</string>
+    <string name="undo">تراجع</string>
+    <string name="redo">إعادة</string>
+    <string name="clear">مسح الكل</string>
+    <string name="export">تصدير</string>
+    <string name="more">المزيد</string>
+    <string name="zoom_in">تكبير</string>
+    <string name="zoom_out">تصغير</string>
+    <string name="exported">تم الحفظ في مجلد التنزيلات (Roploop)</string>
+    <string name="export_failed">تعذر الحفظ</string>
+    <string name="export_empty">اللوحة فارغة — ارسم شيئاً أولاً</string>
+    <string name="confirm_clear">مسح جميع الطبقات بالكامل؟</string>
+    <string name="yes">نعم</string>
+    <string name="no">لا</string>
+    <string name="cleared">تم المسح</string>
+    <string name="restored">تم استرجاع رسمتك السابقة</string>
+    <string name="ok">موافق</string>
+    <string name="cancel">إلغاء</string>
+    <string name="save">حفظ</string>
+    <string name="close">إغلاق</string>
+    <string name="delete">حذف</string>
+    <string name="rename">إعادة تسمية</string>
+    <string name="duplicate">تكرار</string>
+    <string name="back">رجوع</string>
+    <string name="copied">نُسخ التحديد</string>
+    <string name="pasted">أُلصق من الحافظة</string>
+    <string name="cut_done">قُص التحديد</string>
+    <string name="nothing_selected">لا يوجد شيء محدد</string>
+    <string name="deleted_selected">حُذف التحديد</string>
+
+    <!-- كتب الرسم / المكتبة -->
+    <string name="menu_books">مكتبة الرسومات</string>
+    <string name="books_title">مكتبة الرسومات</string>
+    <string name="new_book">＋ كتاب جديد</string>
+    <string name="book_name_prompt">اسم الكتاب</string>
+    <string name="confirm_delete_book">حذف الكتاب «%1$s» نهائياً؟</string>
+    <string name="book_created">أُنشئ الكتاب</string>
+    <string name="book_renamed">أُعيدت التسمية</string>
+    <string name="book_duplicated">تم التكرار</string>
+    <string name="last_book_deleted">حُذف الكتاب — أُنشئ كتاب جديد</string>
+    <string name="untitled">بدون عنوان</string>
+    <string name="gallery_search_hint">ابحث عن كتاب…</string>
+    <string name="gallery_empty">لا توجد كتب رسم بعد</string>
+    <string name="gallery_empty_search">لا نتائج مطابقة</string>
+    <string name="gallery_empty_hint">أنشئ كتاباً جديداً وابدأ الرسم</string>
+    <string name="sort_title">ترتيب حسب</string>
+    <string name="sort_newest">الأحدث أولاً</string>
+    <string name="sort_oldest">الأقدم أولاً</string>
+    <string name="sort_az">الاسم (أ–ي)</string>
+    <string name="sort_za">الاسم (ي–أ)</string>
+    <string name="trash_title">المحذوفة مؤخراً</string>
+    <string name="trash_empty">السلة فارغة</string>
+    <string name="trash_restore">استعادة</string>
+    <string name="trash_delete_forever">حذف نهائي</string>
+    <string name="trash_empty_action">إفراغ السلة</string>
+    <string name="trash_restored">استُعيد الكتاب</string>
+    <string name="trash_deleted">حُذف نهائياً</string>
+    <string name="trash_emptied">أُفرغت السلة</string>
+    <string name="trash_days_left">يُحذف تلقائياً بعد %1$d يوم</string>
+    <string name="book_moved_trash">نُقل الكتاب إلى المحذوفة مؤخراً</string>
+    <string name="confirm_delete_forever_book">حذف الكتاب «%1$s» نهائياً؟</string>
+    <string name="confirm_empty_trash">حذف كل عناصر السلة نهائياً؟</string>
+    <string name="items_count">%1$d عنصر</string>
+    <string name="about_title">حول التطبيق</string>
+    <string name="menu_import_file">استيراد ملف كتاب</string>
+    <string name="menu_export_file">تصدير ملف الكتاب</string>
+    <string name="file_exported">تم تصدير الملف</string>
+    <string name="file_imported">تم استيراد الكتاب</string>
+    <string name="import_failed">الملف غير صالح</string>
+
+    <!-- الطبقات -->
+    <string name="menu_layers">الطبقات</string>
+    <string name="layers_title">الطبقات</string>
+    <string name="add_layer">＋ طبقة جديدة</string>
+    <string name="layer">طبقة</string>
+    <string name="cannot_delete_last_layer">لا يمكن حذف الطبقة الأخيرة</string>
+    <string name="layer_visible">ظاهرة</string>
+    <string name="layer_lock">قفل</string>
+    <string name="layer_rename_title">اسم الطبقة</string>
+    <string name="layer_renamed">أُعيدت تسمية الطبقة</string>
+    <string name="layer_added">أُضيفت طبقة</string>
+    <string name="layer_duplicated">نُسخت الطبقة</string>
+    <string name="layer_merged">دُمجت الطبقة</string>
+    <string name="cannot_merge">لا يمكن الدمج (هذه أول طبقة أو السفلية مقفلة)</string>
+    <string name="layer_cleared">فُرّغت الطبقة</string>
+    <string name="layer_empty">الطبقة فارغة</string>
+    <string name="layer_clear">تفريغ</string>
+    <string name="layer_locked">الطبقة النشطة مقفلة — افتحها من الطبقات</string>
+    <string name="layer_merge">دمج للأسفل</string>
+    <string name="layer_up">أعلى ↑</string>
+    <string name="layer_down">أسفل ↓</string>
+    <string name="layers_count">%1$d طبقة — اضغط ● لاختيار النشطة</string>
+
+    <!-- الخلفية والورق وإطار العمل -->
+    <string name="menu_background">اللوحة والورق</string>
+    <string name="background_title">خلفية اللوحة</string>
+    <string name="bg_white">بيضاء</string>
+    <string name="bg_dots">نقاط</string>
+    <string name="bg_grid">شبكة</string>
+    <string name="bg_lines">مسطرة</string>
+    <string name="bg_iso">شبكة متساوية القياس</string>
+    <string name="bg_triangle">شبكة مثلثات</string>
+    <string name="bg_hex">شبكة سداسية</string>
+    <string name="bg_persp1">منظور بنقطة تلاشٍ</string>
+    <string name="bg_persp2">منظور بنقطتي تلاشٍ</string>
+    <string name="bg_persp3">منظور ثلاثي النقاط</string>
+    <string name="canvas_title">اللوحة والورق</string>
+    <string name="paper_title">نمط الورق</string>
+    <string name="paper_white">أبيض</string>
+    <string name="paper_cream">كريمي</string>
+    <string name="paper_kraft">كرافت</string>
+    <string name="paper_blueprint">مخطط أزرق</string>
+    <string name="paper_darkprint">طبعة داكنة</string>
+    <string name="paper_transparent">شفاف</string>
+    <string name="paper_graphite">جرافيت</string>
+    <string name="paper_custom">بلون القلم الحالي</string>
+    <string name="bg_title">الخلفية والشبكة</string>
+    <string name="artboard_title">إطار العمل (Artboard)</string>
+    <string name="artboard_none">بلا إطار</string>
+
+    <!-- العرض والكاميرا -->
+    <string name="menu_fit">ملاءمة المحتوى للشاشة</string>
+    <string name="fit_empty">لا يوجد محتوى للملاءمة</string>
+    <string name="view_title">العرض والكاميرا</string>
+    <string name="view_fit_content">ملاءمة المحتوى</string>
+    <string name="view_fit_artboard">ملاءمة إطار العمل</string>
+    <string name="view_zoom_100">تكبير 100%</string>
+    <string name="view_zoom_in">تكبير +</string>
+    <string name="view_zoom_out">تصغير −</string>
+    <string name="view_reset_rotation">إعادة تدوير العرض</string>
+    <string name="view_rotate_left">تدوير العرض يساراً 15°</string>
+    <string name="view_rotate_right">تدوير العرض يميناً 15°</string>
+    <string name="fit_no_artboard">لا يوجد إطار عمل — اختره من اللوحة والورق</string>
+    <string name="zoom_locked">التكبير مقفل من الإعدادات</string>
+    <string name="rotation_locked">التدوير مقفل من الإعدادات</string>
+
+    <!-- المسح -->
+    <string name="quick_clear_title">مسح سريع</string>
+    <string name="menu_clear">مسح سريع</string>
+    <string name="clear_strokes">الخطوط فقط</string>
+    <string name="clear_texts">النصوص فقط</string>
+    <string name="clear_images">الصور فقط</string>
+    <string name="clear_everything">كل المحتوى</string>
+    <string name="nothing_to_clear">لا يوجد شيء لمسحه</string>
+
+    <!-- التصدير -->
+    <string name="export_title">تصدير العمل</string>
+    <string name="png_normal">PNG عادي</string>
+    <string name="png_hd">PNG عالي الدقة (×2)</string>
+    <string name="png_uhd">PNG فائق الدقة (×4)</string>
+    <string name="export_png_transparent">PNG شفاف (×2 بلا خلفية)</string>
+    <string name="export_jpg">JPG بجودة عالية (×2)</string>
+    <string name="export_pdf_vector">PDF متجهي (نصوص لاتينية وأشكال)</string>
+    <string name="export_pdf_raster">PDF كامل الدقة (مطابق للوحة: العربية والفرش والصور)</string>
+    <string name="svg_export">SVG متجهي — بلا فقدان جودة</string>
+    <string name="export_svg_transparent">SVG شفاف (بلا خلفية)</string>
+    <string name="export_dxf">DXF — رسم هندسي (CAD)</string>
+    <string name="export_psd">PSD — Photoshop (صورة مسطحة)</string>
+    <string name="exporting">جارٍ التصدير…</string>
+    <string name="exported_file">حُفظ في التنزيلات/Roploop: %1$s</string>
+    <string name="exported_pdf_raster">يحتوي المستند صوراً مضمّنة فحُفظ PDF نقطي كامل الدقة: %1$s</string>
+    <string name="export_busy">هناك تصدير قيد التنفيذ</string>
+    <string name="storage_permission_needed">يلزم إذن التخزين للحفظ في التنزيلات</string>
+    <string name="import_image">استيراد صورة</string>
+    <string name="image_imported">أُضيفت الصورة إلى اللوحة</string>
+    <string name="image_import_failed">تعذر استيراد الصورة</string>
+    <string name="prev_crash">آخر خطأ مسجل: %1$s</string>
+
+    <!-- مكتبة الفرش -->
+    <string name="brush_library_title">مكتبة الفرش</string>
+    <string name="brush_library_count">مكتبة الفرش (%1$d فرشاة)</string>
+    <string name="menu_brushes">مكتبة الفرش</string>
+    <string name="brush_pack_info">%1$s — %2$d فرشاة</string>
+
+    <!-- أدلة الأشكال -->
+    <string name="shape_guide">دليل الشكل</string>
+    <string name="shape_freehand">حر</string>
+    <string name="shape_line">خط</string>
+    <string name="shape_rect">مستطيل</string>
+    <string name="shape_ellipse">بيضاوي</string>
+    <string name="shape_arc">قوس</string>
+    <string name="shape_angle">زاوية</string>
+    <string name="shape_auto">تلقائي</string>
+
+    <!-- التحديد -->
+    <string name="select_hint">اسحب مستطيلاً أو حراً لتحديد العناصر، أو المس عنصراً لتحديده ثم اسحبه لتحريكه</string>
+    <string name="sel_lasso">تحديد حر</string>
+    <string name="sel_duplicate">تكرار</string>
+    <string name="sel_copy">نسخ</string>
+    <string name="sel_cut">قص</string>
+    <string name="sel_paste">لصق</string>
+    <string name="sel_flip_h">قلب أفقي</string>
+    <string name="sel_flip_v">قلب رأسي</string>
+    <string name="sel_all">تحديد الكل</string>
+    <string name="sel_none">إلغاء التحديد</string>
+    <string name="sel_edit">تعديل النص</string>
+    <string name="sel_delete">حذف المحدد</string>
+    <string name="select_one_text">حدد نصاً واحداً لتعديله</string>
+    <string name="lasso_on">وضع التحديد الحر مفعّل</string>
+    <string name="lasso_off">وضع التحديد المستطيل</string>
+
+    <!-- النصوص -->
+    <string name="text_hint">اكتب النص هنا…</string>
+    <string name="text_size_value">الحجم: %1$d</string>
+    <string name="bold">عريض</string>
+    <string name="italic">مائل</string>
+    <string name="text_add_title">إضافة نص</string>
+    <string name="text_edit_title">تعديل النص</string>
+    <string name="text_added">أُضيف النص</string>
+    <string name="text_updated">حُدّث النص</string>
+    <string name="text_deleted">حُذف النص</string>
+    <string name="text_tool_hint">المس اللوحة لإضافة نص، أو المس نصاً موجوداً لتعديله</string>
+
+    <!-- الإعدادات -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="set_auto_shape">اكتشاف الأشكال تلقائياً أثناء الرسم</string>
+    <string name="set_pressure">حساسية الضغط بالقلم</string>
+    <string name="set_keep_screen_on">إبقاء الشاشة مضاءة</string>
+    <string name="set_rotation_lock">قفل تدوير العرض بإصبعين</string>
+    <string name="set_zoom_lock">قفل التكبير بإصبعين</string>
+
+    <!-- لوحة الأدوات -->
+    <string name="size">السماكة</string>
+    <string name="opacity">الشفافية</string>
+    <string name="smoothing">التنعيم</string>
+    <string name="symmetry">التماثل</string>
+    <string name="sym_none">بلا</string>
+    <string name="sym_vertical">رأسي</string>
+    <string name="sym_horizontal">أفقي</string>
+    <string name="sym_both">كلاهما</string>
+    <string name="delete_selected">حذف المحدد</string>
+    <string name="brightness">الإضاءة</string>
+    <string name="tool_chip">الأداة الحالية</string>
+    <string name="color_chip">اللون الحالي</string>
+    <string name="menu_open">القائمة</string>
+    <string name="menu_back_to_gallery">مكتبة الرسومات</string>
+    <string name="menu_canvas">اللوحة والورق</string>
+    <string name="menu_reset_rotation">إعادة تدوير العرض</string>
+    <string name="menu_export">تصدير العمل</string>
+    <string name="menu_import_image">استيراد صورة</string>
+    <string name="menu_import_book">استيراد ملف كتاب</string>
+    <string name="menu_export_book">تصدير ملف الكتاب</string>
+    <string name="menu_settings">الإعدادات</string>
+    <string name="menu_about">حول التطبيق</string>
+    <string name="about">Roploop %1$s — لوحة لانهائية بلا حدود بفرش مستوحاة من Concepts، مبنية بالكامل بـ Kotlin ومن دون أي مكتبات خارجية.</string>
+</resources>
